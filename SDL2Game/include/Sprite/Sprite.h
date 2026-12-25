@@ -4,12 +4,12 @@
 #include <string>
 
 struct Vector2D {
-	int x = 0, y = 0;
+	float x = 0, y = 0;
 };
 
 struct Transform2D {
-	Vector2D pos   {0 ,0};
-	Vector2D scale {500, 500};
+	Vector2D pos   {0.0f, 0.0f};
+	Vector2D scale {500.0f, 500.0f};
 };
 
 class Sprite {

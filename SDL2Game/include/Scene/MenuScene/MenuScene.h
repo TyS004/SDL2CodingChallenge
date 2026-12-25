@@ -9,7 +9,7 @@ public:
 	MenuScene(SceneContext& ctx);
 	~MenuScene();
 
-	void update() override;
+	void update(float dt) override;
 	void render() override;
 	void handleInput() override;
 private:

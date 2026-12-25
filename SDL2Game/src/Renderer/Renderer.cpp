@@ -28,12 +28,12 @@ SDL_Renderer* Renderer::getRenderer() const {
 
 void Renderer::renderSprite(Sprite* sprite) const {
 	Transform2D transform = sprite->getTransform();
-	SDL_Rect posRect = {
+	SDL_FRect posRect = {
 		transform.pos.x,     // x
 		transform.pos.y,     // y
 		transform.scale.x,   // width
 		transform.scale.y    // height
 	};
 
-	SDL_RenderCopy(renderer, sprite->getTexture(), nullptr, &posRect);
+	SDL_RenderCopyF(renderer, sprite->getTexture(), nullptr, &posRect); 
 }

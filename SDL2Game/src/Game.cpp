@@ -29,7 +29,7 @@ void Game::run() {
 		if (input->isQuitRequested()) running = false;
 		
 		activeScene->handleInput();
-		activeScene->update();
+		activeScene->update(dt);
 		activeScene->render();
 
 		Uint64 end = SDL_GetPerformanceCounter();

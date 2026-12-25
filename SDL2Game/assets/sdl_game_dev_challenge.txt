@@ -1,0 +1,72 @@
+Challenge Requirements:
+For this final challenge you will be assessed on your SDL 2.0 and broad game development capability.
+Your understanding and implementation of the following game development principles 
+(menu driven UI, keyboard & mouse input, camera manipulation, parallax scrolling, frame-based sprite animation, sprite rotation, graph[nodes & edges]
+based collision detection, object movement, and tiling) will be reviewed (bonus for audio implementations). 
+You must build an interactive app using C++ and SDL 2.0 library. 
+This app must be developed and submitted within 24-hours, regardless if it is only partially completed. 
+All C++ code files, art assets, audio etc must be submitted, such that the app can be independently re-compiled and run. 
+This is a timed unsupervised challenge, however, it is recommended to accurately follow these guidelines through to submission. 
+You must fully review these requirements, and ask clarification questions prior to the "timer" officially starting. 
+All submitted code must be your own written work. You will be provided with some sprite art assets that must be utilized within the app. 
+If assets are not made available, you can use basic/primitive assets as a replacement.
+
+App Specs:
+60fps with or without v-sync
+16:9 screen ratio (1080p or higher)
+full screen toggle any key (ex: 'f-key')
+quit via clicking top right 'X' of app window, escape key 'esc-key', and menu selection
+Bonus: background music is played throughout each scene
+
+           Main Scene
+|--------------------------------|
+|                                |
+|       Scene Selection 1        | Takes both user keyboard ('enter') and mouse ('left-click') input.
+|                                |
+|       Scene Selection 2        | Either an icon or text highlight indicates which option is currently
+|                                | selected by user, or has mouse hovering over it.
+|       Scene Selection 3        | 
+|                                | Bonus: sound-fx are played according to user input
+|              Quit              |
+|                                |
+|--------------------------------|
+
+   Parallax Scrolling BG Scene 1
+|--------------------------------|
+|                                |
+|                                | Takes keyboard input:
+|                                | 'left-arrow' key scrolls camera to the left
+|                                | 'right-arrow' key scrolls camera to the right
+|                                | 'backspace' key returns to Main Scene
+|--_-----____---_--_---___----_--|
+|                                | Upper background image scrolls slower than the bottom.
+|--_---_--_----_--_---_--_----_--| Scrolling is infinite
+|                                | Bottom background image is closer to the camera.
+|--------------------------------|
+
+   Sprite Animation View Scene 2
+|--------------------------------|
+|                                |
+|                                | Takes keyboard input:
+|             \_O_/              | 's' key pauses and un-pauses the sprite animation
+|               |                | 'a' and 'd' keys will rotate the sprite object
+|              / \               | 'backspace' key returns to Main Scene
+|              | |               |
+|                                | Animation is frame-based.
+|                                | A sprite animation is displayed on the screen.
+|                                | Object animates forever.
+|--------------------------------|
+
+     Object Movement and Node 
+   Collision Detection Scene 3
+|--------------------------------|
+|                                |
+|                                | Takes keyboard input:
+|     |-----------|              | 'arrow' keys move the 'X' object inside a visual graph.
+|     |    X      |              | 'backspace' key returns to Main Scene
+|     |--         ---|           |
+|       |            |           | A tiled map is displayed on the screen along with an 'X' object.
+|       |------------|           | Adjacent tiles are connected to each other via edges.
+|                                | 'X' object can move through tiles as long as they are connected via edge.
+|                                | Tiles have no edges to non-tiled objects, or empty space.
+|--------------------------------|

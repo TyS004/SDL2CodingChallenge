@@ -13,19 +13,16 @@ void Input::poll() {
     keysReleased.clear();
 
     while (SDL_PollEvent(&e)) {
-
-        if (e.type == SDL_QUIT) {
-            quitRequested = true;
-        }
-
         if (e.type == SDL_KEYDOWN && e.key.repeat == 0) {
             keysDown[e.key.keysym.sym] = true;
             keysPressed[e.key.keysym.sym] = true;
         }
-
         if (e.type == SDL_KEYUP) {
             keysDown[e.key.keysym.sym] = false;
             keysReleased[e.key.keysym.sym] = true;
+        }
+        if (e.type == SDL_QUIT || isKeyPressed(SDLK_ESCAPE)) {
+            quitRequested = true;
         }
     }
 }
