@@ -4,6 +4,7 @@
 #include "Window/Window.h"
 
 #include "Scene/Scene.h"
+#include "Scene/SceneManager.h"
 #include "Scene/MenuScene/MenuScene.h"
 #include "Scene/ParallaxScene/ParallaxScene.h"
 
@@ -22,8 +23,8 @@ class Game {
 		Renderer* renderer;
 		Input* input;
 
-		Scene* activeScene;
-		SceneContext ctx;
+		SceneManager* sceneManager;
+		SceneContext* ctx;
 
 		bool running;
 

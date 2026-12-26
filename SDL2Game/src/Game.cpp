@@ -5,8 +5,10 @@ Game::Game() {
 	renderer = new Renderer(window);
 	input = new Input();
 
-	ctx = { window, renderer, input };
-	activeScene = new ParallaxScene(ctx);
+	ctx = new SceneContext{ window, renderer, input, nullptr};
+	sceneManager = new SceneManager(ctx);
+	ctx->sceneManager = sceneManager;
+	sceneManager->changeScene<MenuScene>();
 
 	running = true;
 
@@ -18,7 +20,8 @@ Game::~Game() {
 	delete window;
 	delete renderer;
 	delete input;
-	delete activeScene;
+	delete sceneManager;
+	delete ctx;
 }
 
 void Game::run() {
@@ -28,9 +31,10 @@ void Game::run() {
 		input->poll();
 		if (input->isQuitRequested()) running = false;
 		
-		activeScene->handleInput();
-		activeScene->update(dt);
-		activeScene->render();
+		sceneManager->handleInput();
+		sceneManager->update(dt);
+		sceneManager->render();
+		sceneManager->processSceneChange();
 
 		Uint64 end = SDL_GetPerformanceCounter();
 		dt = (end - start) / static_cast<float>(SDL_GetPerformanceFrequency());

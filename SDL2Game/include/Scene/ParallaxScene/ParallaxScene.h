@@ -13,7 +13,7 @@ enum ParallaxSprite {
 
 class ParallaxScene : public Scene {
 public:
-	ParallaxScene(SceneContext& ctx);
+	ParallaxScene(SceneContext* ctx);
 	~ParallaxScene();
 
 	void update(float dt) override;

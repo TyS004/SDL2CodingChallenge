@@ -6,7 +6,7 @@ const int MENU_SPRITE_COUNT = 4;
 
 class MenuScene : public Scene {
 public:
-	MenuScene(SceneContext& ctx);
+	MenuScene(SceneContext* ctx);
 	~MenuScene();
 
 	void update(float dt) override;

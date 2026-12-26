@@ -1,11 +1,13 @@
 #include "Scene/MenuScene/MenuScene.h"
+#include "Scene/ParallaxScene/ParallaxScene.h"
+#include "Scene/SceneManager.h"
 #include <iostream>
 
-MenuScene::MenuScene(SceneContext& ctx) : Scene(ctx) {
+MenuScene::MenuScene(SceneContext* ctx) : Scene(ctx) {
 	selection = 0;
 
-	float centerWidth = ctx.window->getWidth() / 2;
-	float thirdHeight = ctx.window->getHeight() / 3;
+	float centerWidth = ctx->window->getWidth() / 2;
+	float thirdHeight = ctx->window->getHeight() / 3;
 
 	const float scale = 1.0f;
 
@@ -14,13 +16,13 @@ MenuScene::MenuScene(SceneContext& ctx) : Scene(ctx) {
 
 	float selectionX = centerWidth - selectionWidth / 2;
 
-	sprites[0] = new Sprite("assets/menu/parallax_selection.bmp", ctx.renderer->getRenderer(),
+	sprites[0] = new Sprite("assets/menu/parallax_selection.bmp", ctx->renderer->getRenderer(),
 		{ {selectionX, 0}, {selectionWidth, selectionHeight} });
-	sprites[1] = new Sprite("assets/menu/animation_selection.bmp", ctx.renderer->getRenderer(),
+	sprites[1] = new Sprite("assets/menu/animation_selection.bmp", ctx->renderer->getRenderer(),
 		{ {selectionX, thirdHeight}, {selectionWidth, selectionHeight} });
-	sprites[2] = new Sprite("assets/menu/collision_selection.bmp", ctx.renderer->getRenderer(),
+	sprites[2] = new Sprite("assets/menu/collision_selection.bmp", ctx->renderer->getRenderer(),
 		{ {selectionX, thirdHeight * 2}, {selectionWidth, selectionHeight} });
-	sprites[3] = new Sprite("assets/menu/arrow_selection.bmp", ctx.renderer->getRenderer(),
+	sprites[3] = new Sprite("assets/menu/arrow_selection.bmp", ctx->renderer->getRenderer(),
 		{ {selectionX - selectionWidth / 2, 0}, {selectionWidth, selectionHeight} });
 }
 
@@ -31,26 +33,34 @@ MenuScene::~MenuScene() {
 }
 
 void MenuScene::handleInput() {
-	if (ctx.input->isKeyPressed(SDLK_UP)) {
+	if (ctx->input->isKeyPressed(SDLK_UP)) {
 		selection = (selection + 2) % 3;
 	}
-	if (ctx.input->isKeyPressed(SDLK_DOWN)) {
+	if (ctx->input->isKeyPressed(SDLK_DOWN)) {
 		selection = (selection + 1) % 3;
+	}
+	if (ctx->input->isKeyPressed(SDLK_RETURN)) {
+		switch (selection) {
+			case 0:
+				ctx->sceneManager->changeScene<ParallaxScene>();
+			default:
+				break;
+		}
 	}
 }
 
 void MenuScene::update(float dt) {
 	Transform2D arrowTransform = sprites[3]->getTransform();
-	arrowTransform.pos.y = selection * ctx.window->getHeight() / 3;
+	arrowTransform.pos.y = selection * ctx->window->getHeight() / 3;
 	sprites[3]->setTransform(arrowTransform);
 }
 
 void MenuScene::render() {
-	ctx.renderer->clear();
+	ctx->renderer->clear();
 
 	for (Sprite* sprite : sprites) {
-		ctx.renderer->renderSprite(sprite);
+		ctx->renderer->renderSprite(sprite);
 	}
 
-	ctx.renderer->present();
+	ctx->renderer->present();
 }
