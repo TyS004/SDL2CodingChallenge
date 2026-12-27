@@ -1,20 +1,27 @@
 #include "Window/Window.h"
 #include <iostream>
 
-const int SCREEN_WIDTH = 1920;
-const int SCREEN_HEIGHT = 1080;
-
 Window::Window() {
+	width = 1920;
+	height = 1080;
+
 	window = nullptr;
 	window = SDL_CreateWindow("SDLCodingChallenge", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-		SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN);
+		width, height, SDL_WINDOW_SHOWN);
 	if (!window) {
 		SDL_Log("Could Not Create Window : %s", SDL_GetError());
 	}
+
+	isFullscreen = false;
 }
 
 Window::~Window() {
 	SDL_DestroyWindow(this->window);
+}
+
+void Window::toggleFullscreen() {
+	SDL_SetWindowFullscreen(window, isFullscreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
+	isFullscreen = !isFullscreen;
 }
 
 SDL_Window* Window::getWindow() const {
@@ -22,9 +29,9 @@ SDL_Window* Window::getWindow() const {
 }
 
 int Window::getHeight() const {
-	return SCREEN_HEIGHT;
+	return height;
 }
 
 int Window::getWidth() const {
-	return SCREEN_WIDTH;
+	return width;
 }

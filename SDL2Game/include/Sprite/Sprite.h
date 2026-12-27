@@ -8,8 +8,9 @@ struct Vector2D {
 };
 
 struct Transform2D {
-	Vector2D pos   {0.0f, 0.0f};
-	Vector2D scale {500.0f, 500.0f};
+	Vector2D pos      { 0.0f, 0.0f};
+	Vector2D scale    { 500.0f, 500.0f};
+	float rotation = 0.0f;
 };
 
 class Sprite {

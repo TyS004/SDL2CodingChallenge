@@ -8,7 +8,9 @@ public:
 	~Input();
 
 	void poll();
+
 	bool isQuitRequested();
+	bool isFullScreenRequested();
 	void requestQuit();
 
 	bool isKeyDown(SDL_Keycode key) const;
@@ -16,7 +18,9 @@ public:
 	bool isKeyReleased(SDL_Keycode key) const;
 private:
 	SDL_Event e;
+
 	bool quitRequested = false;
+	bool fullscreenRequested = false;
 
 	std::unordered_map<SDL_Keycode, bool> keysDown;
 	std::unordered_map<SDL_Keycode, bool> keysPressed;

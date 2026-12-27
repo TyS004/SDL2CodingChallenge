@@ -11,6 +11,8 @@ Input::~Input() {
 void Input::poll() {
     keysPressed.clear();
     keysReleased.clear();
+    
+    fullscreenRequested = false;
 
     while (SDL_PollEvent(&e)) {
         if (e.type == SDL_KEYDOWN && e.key.repeat == 0) {
@@ -21,8 +23,13 @@ void Input::poll() {
             keysDown[e.key.keysym.sym] = false;
             keysReleased[e.key.keysym.sym] = true;
         }
+
         if (e.type == SDL_QUIT || isKeyPressed(SDLK_ESCAPE)) {
             quitRequested = true;
+        }
+
+        if (isKeyPressed(SDLK_f)) {
+            fullscreenRequested = true;
         }
     }
 }
@@ -44,6 +51,10 @@ bool Input::isKeyReleased(SDL_Keycode key) const {
 
 bool Input::isQuitRequested() {
     return quitRequested;
+}
+
+bool Input::isFullScreenRequested() {
+    return fullscreenRequested;
 }
 
 void Input::requestQuit() {

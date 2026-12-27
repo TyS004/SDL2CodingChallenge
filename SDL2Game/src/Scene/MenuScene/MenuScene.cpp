@@ -1,5 +1,6 @@
 #include "Scene/MenuScene/MenuScene.h"
 #include "Scene/ParallaxScene/ParallaxScene.h"
+#include "Scene/AnimationScene/AnimationScene.h"
 #include "Scene/SceneManager.h"
 #include <iostream>
 
@@ -43,6 +44,10 @@ void MenuScene::handleInput() {
 		switch (selection) {
 			case 0:
 				ctx->sceneManager->changeScene<ParallaxScene>();
+				break;
+			case 1:
+				ctx->sceneManager->changeScene<AnimationScene>();
+				break;
 			default:
 				break;
 		}
@@ -56,11 +61,7 @@ void MenuScene::update(float dt) {
 }
 
 void MenuScene::render() {
-	ctx->renderer->clear();
-
 	for (Sprite* sprite : sprites) {
 		ctx->renderer->renderSprite(sprite);
 	}
-
-	ctx->renderer->present();
 }

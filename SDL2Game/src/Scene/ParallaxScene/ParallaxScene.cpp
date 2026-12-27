@@ -83,16 +83,12 @@ void ParallaxScene::update(float dt) {
 }
 
 void ParallaxScene::render() {
-	ctx->renderer->clear();
-
 	//Render BG then FG for overlap
 	ctx->renderer->renderSprite(sprites[ParallaxBG1]);
 	ctx->renderer->renderSprite(sprites[ParallaxBG2]);
 
 	ctx->renderer->renderSprite(sprites[ParallaxFG1]);
 	ctx->renderer->renderSprite(sprites[ParallaxFG2]);
-
-	ctx->renderer->present();
 }
 
 void ParallaxScene::wrapSprites(Transform2D& t1, Transform2D& t2) {

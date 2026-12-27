@@ -8,6 +8,7 @@ Renderer::Renderer(Window* window) {
 	}
 
 	SDL_SetRenderDrawColor(renderer, 0x44, 0x44, 0x44, 0x44);
+	SDL_RenderSetLogicalSize(renderer, window->getWidth(), window->getHeight());
 }
 
 Renderer::~Renderer() {
@@ -35,5 +36,8 @@ void Renderer::renderSprite(Sprite* sprite) const {
 		transform.scale.y    // height
 	};
 
-	SDL_RenderCopyF(renderer, sprite->getTexture(), nullptr, &posRect); 
+	SDL_FPoint center = { posRect.w / 2, posRect.h / 2 };
+	SDL_RendererFlip flip = SDL_FLIP_NONE;
+
+	SDL_RenderCopyExF(renderer, sprite->getTexture(), nullptr, &posRect, sprite->getTransform().rotation, &center, flip); 
 }

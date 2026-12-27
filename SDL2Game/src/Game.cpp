@@ -30,6 +30,7 @@ void Game::run() {
 
 		input->poll();
 		if (input->isQuitRequested()) running = false;
+		if (input->isFullScreenRequested()) window->toggleFullscreen();
 		
 		sceneManager->handleInput();
 		sceneManager->update(dt);

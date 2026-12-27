@@ -20,7 +20,9 @@ void SceneManager::update(float dt) {
 }
 
 void SceneManager::render() {
+	ctx->renderer->clear();
 	activeScene->render();
+	ctx->renderer->present();
 }
 
 void SceneManager::processSceneChange() {
