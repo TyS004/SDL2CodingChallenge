@@ -20,7 +20,7 @@ public:
 	void render() override;
 	void handleInput() override;
 
-	void wrapSprites(Transform2D& t1, Transform2D& t2);
+	void wrapSprites(Transform2D* t1, Transform2D* t2);
 private:
 	Sprite* sprites[PARALLAX_SPRITE_COUNT];
 	float scrollVelocity;

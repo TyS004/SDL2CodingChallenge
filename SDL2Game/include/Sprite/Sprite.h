@@ -15,18 +15,18 @@ struct Transform2D {
 
 class Sprite {
 public:
+	Sprite();
 	Sprite(const std::string& path, SDL_Renderer* renderer, const Transform2D& transform = Transform2D{});
 
 	~Sprite();
 
 	SDL_Texture* getTexture() const;
 
-	Transform2D getTransform() const;
-	void setTransform(Transform2D);
+	Transform2D* getTransform() const;
 	
 private:
 	SDL_Surface* surface;
 	SDL_Texture* texture;
 
-	Transform2D transform;
+	Transform2D* transform;
 };

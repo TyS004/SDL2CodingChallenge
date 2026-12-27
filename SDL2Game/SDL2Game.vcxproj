@@ -135,6 +135,7 @@
   <ItemGroup>
     <ClCompile Include="src\Game.cpp" />
     <ClCompile Include="src\Scene\AnimationScene\AnimationScene.cpp" />
+    <ClCompile Include="src\Scene\CollisionScene\CollisionScene.cpp" />
     <ClCompile Include="src\Scene\ParallaxScene\ParallaxScene.cpp" />
     <ClCompile Include="src\Scene\SceneManager.cpp" />
     <ClCompile Include="src\Sprite\Sprite.cpp" />
@@ -147,6 +148,7 @@
   <ItemGroup>
     <ClInclude Include="include\Game.h" />
     <ClInclude Include="include\Scene\AnimationScene\AnimationScene.h" />
+    <ClInclude Include="include\Scene\CollisionScene\CollisionScene.h" />
     <ClInclude Include="include\Scene\MenuScene\MenuScene.h" />
     <ClInclude Include="include\Scene\ParallaxScene\ParallaxScene.h" />
     <ClInclude Include="include\Scene\SceneManager.h" />

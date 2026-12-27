@@ -7,7 +7,6 @@ Renderer::Renderer(Window* window) {
 		SDL_Log("Failed to Create Renderer! : %s", SDL_GetError());
 	}
 
-	SDL_SetRenderDrawColor(renderer, 0x44, 0x44, 0x44, 0x44);
 	SDL_RenderSetLogicalSize(renderer, window->getWidth(), window->getHeight());
 }
 
@@ -16,6 +15,7 @@ Renderer::~Renderer() {
 }
 
 void Renderer::clear() const {
+	SDL_SetRenderDrawColor(renderer, 0x44, 0x44, 0x44, 0x44);
 	SDL_RenderClear(renderer);
 }
 
@@ -28,16 +28,22 @@ SDL_Renderer* Renderer::getRenderer() const {
 }
 
 void Renderer::renderSprite(Sprite* sprite) const {
-	Transform2D transform = sprite->getTransform();
+	Transform2D* transform = sprite->getTransform();
 	SDL_FRect posRect = {
-		transform.pos.x,     // x
-		transform.pos.y,     // y
-		transform.scale.x,   // width
-		transform.scale.y    // height
+		transform->pos.x,     // x
+		transform->pos.y,     // y
+		transform->scale.x,   // width
+		transform->scale.y    // height
 	};
 
 	SDL_FPoint center = { posRect.w / 2, posRect.h / 2 };
 	SDL_RendererFlip flip = SDL_FLIP_NONE;
 
-	SDL_RenderCopyExF(renderer, sprite->getTexture(), nullptr, &posRect, sprite->getTransform().rotation, &center, flip); 
+	if (sprite->getTexture()) {
+		SDL_RenderCopyExF(renderer, sprite->getTexture(), nullptr, &posRect, sprite->getTransform()->rotation, &center, flip);
+	} 
+	else {
+		SDL_SetRenderDrawColor(renderer, 0x0, 0x0, 0x0, 0x0);
+		SDL_RenderFillRectF(renderer, &posRect);
+	}
 }

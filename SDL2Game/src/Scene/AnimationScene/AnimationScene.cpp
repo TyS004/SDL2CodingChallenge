@@ -19,17 +19,16 @@ AnimationScene::AnimationScene(SceneContext* ctx) : Scene(ctx) {
 		sprites[i] = new Sprite(path, ctx->renderer->getRenderer());
 
 		//Put in Middle of Screen
-		Transform2D t = sprites[i]->getTransform();
-		t.pos.x = (ctx->window->getWidth() / 2) - (t.scale.x / 2);
-		t.pos.y = (ctx->window->getHeight() / 2) - (t.scale.y / 2);
-		sprites[i]->setTransform(t);
+		Transform2D* t = sprites[i]->getTransform();
+		t->pos.x = (ctx->window->getWidth() / 2) - (t->scale.x / 2);
+		t->pos.y = (ctx->window->getHeight() / 2) - (t->scale.y / 2);
 	}
 }
 
 AnimationScene::~AnimationScene() {
-	/*for (int i = 0; i < FRAME_COUNT; i++) {
+	for (int i = 0; i < FRAME_COUNT; i++) {
 		delete sprites[i];
-	}*/
+	}       
 }
 
 void AnimationScene::handleInput() {
@@ -58,8 +57,6 @@ void AnimationScene::update(float dt) {
 }
 
 void AnimationScene::render() {
-	Transform2D t = sprites[currentAnimationFrame]->getTransform();
-	t.rotation = rotationAngle;
-	sprites[currentAnimationFrame]->setTransform(t);
+	sprites[currentAnimationFrame]->getTransform()->rotation = rotationAngle;
 	ctx->renderer->renderSprite(sprites[currentAnimationFrame]);
 }

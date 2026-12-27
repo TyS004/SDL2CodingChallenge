@@ -1,7 +1,10 @@
 #include "Scene/MenuScene/MenuScene.h"
 #include "Scene/ParallaxScene/ParallaxScene.h"
 #include "Scene/AnimationScene/AnimationScene.h"
+#include "Scene/CollisionScene/CollisionScene.h"
+
 #include "Scene/SceneManager.h"
+
 #include <iostream>
 
 MenuScene::MenuScene(SceneContext* ctx) : Scene(ctx) {
@@ -48,6 +51,8 @@ void MenuScene::handleInput() {
 			case 1:
 				ctx->sceneManager->changeScene<AnimationScene>();
 				break;
+			case 2:
+				ctx->sceneManager->changeScene<CollisionScene>();
 			default:
 				break;
 		}
@@ -55,9 +60,7 @@ void MenuScene::handleInput() {
 }
 
 void MenuScene::update(float dt) {
-	Transform2D arrowTransform = sprites[3]->getTransform();
-	arrowTransform.pos.y = selection * ctx->window->getHeight() / 3;
-	sprites[3]->setTransform(arrowTransform);
+	sprites[3]->getTransform()->pos.y = selection * ctx->window->getHeight() / 3;
 }
 
 void MenuScene::render() {
