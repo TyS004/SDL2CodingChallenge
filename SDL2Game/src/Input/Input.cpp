@@ -18,6 +18,7 @@ void Input::poll() {
         if (e.type == SDL_KEYDOWN && e.key.repeat == 0) {
             keysDown[e.key.keysym.sym] = true;
             keysPressed[e.key.keysym.sym] = true;
+            SDL_Log("Key Pressed");
         }
         if (e.type == SDL_KEYUP) {
             keysDown[e.key.keysym.sym] = false;
@@ -27,6 +28,19 @@ void Input::poll() {
         if (e.type == SDL_QUIT || isKeyPressed(SDLK_ESCAPE)) {
             quitRequested = true;
         }
+        
+        if (e.type == SDL_WINDOWEVENT) {
+            if (e.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
+                hasFocus = false;
+                keysDown.clear();
+                SDL_Log("Keys Cleared");
+            }
+            else if (e.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) {
+                hasFocus = true;
+                keysDown.clear();
+                SDL_Log("Keys Cleared");
+            }
+        }
 
         if (isKeyPressed(SDLK_f)) {
             fullscreenRequested = true;
@@ -35,8 +49,10 @@ void Input::poll() {
 }
 
 bool Input::isKeyDown(SDL_Keycode key) const {
-    auto it = keysDown.find(key);
-    return it != keysDown.end() && it->second;
+    const Uint8* state = SDL_GetKeyboardState(nullptr);
+    SDL_Scancode scancode = SDL_GetScancodeFromKey(key);
+
+    return state[scancode] != 0;
 }
 
 bool Input::isKeyPressed(SDL_Keycode key) const {

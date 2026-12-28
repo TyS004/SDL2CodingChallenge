@@ -47,3 +47,15 @@ void Renderer::renderSprite(Sprite* sprite) const {
 		SDL_RenderFillRectF(renderer, &posRect);
 	}
 }
+
+void Renderer::renderTile(Vector2D pos, int tileSize) const {
+	SDL_Rect tileRect = {
+		pos.x,     // x
+		pos.y,     // y
+		tileSize,   // width
+		tileSize   // height
+	};
+
+	SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+	SDL_RenderFillRect(renderer, &tileRect);
+}

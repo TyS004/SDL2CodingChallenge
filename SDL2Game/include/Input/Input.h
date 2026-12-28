@@ -21,7 +21,8 @@ private:
 
 	bool quitRequested = false;
 	bool fullscreenRequested = false;
-
+	bool hasFocus = true;
+ 
 	std::unordered_map<SDL_Keycode, bool> keysDown;
 	std::unordered_map<SDL_Keycode, bool> keysPressed;
 	std::unordered_map<SDL_Keycode, bool> keysReleased;

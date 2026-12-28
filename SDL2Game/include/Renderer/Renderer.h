@@ -15,6 +15,7 @@ public:
 	SDL_Renderer* getRenderer() const;
 
 	void renderSprite(Sprite* sprite) const;
+	void renderTile(Vector2D pos, int tileSize) const;
 private:
 	SDL_Renderer* renderer;
 };

@@ -2,8 +2,15 @@
 
 #include "Scene/Scene.h"
 
-const int WIDTH = 10;
-const int HEIGHT = 10;
+const int ROWS = 18;
+const int COLUMNS = 32;
+
+const float TILE_SIZE = 60.0f;
+
+enum class TileType {
+	Empty,
+	Walkable
+};
 
 class CollisionScene : public Scene {
 public:
@@ -13,8 +20,13 @@ public:
 	void handleInput() override;
 	void update(float dt) override;
 	void render() override;
+
+	bool isColliding();
+	void resolveCollision(Vector2D displacement);
 private:
 	Sprite* player;
+	Vector2D playerVelocity{ 0.0f, 0.0f };
+	float playerSpeed;
 	
-	int tilemap[WIDTH][HEIGHT];
+	TileType tilemap[ROWS][COLUMNS];
 };

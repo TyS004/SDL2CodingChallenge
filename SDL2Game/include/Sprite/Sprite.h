@@ -5,6 +5,31 @@
 
 struct Vector2D {
 	float x = 0, y = 0;
+
+	Vector2D operator+(Vector2D other) const {
+		return {
+			x + other.x,
+			y + other.y
+		};
+	}
+
+	Vector2D operator*(float scalar) const {
+		return {
+			x * scalar,
+			y * scalar
+		};
+	}
+
+	void normalize() {
+		float length = sqrt(pow(x, 2) + pow(y, 2));
+		if (length == 0.0f) {
+			return;
+		}
+
+		x /= length;
+		y /= length;
+	}
+
 };
 
 struct Transform2D {
