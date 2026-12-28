@@ -7,7 +7,6 @@ Sprite::Sprite() {
 	transform = new Transform2D{ {0, 0}, {100, 100} };
 }
 
-//HAVE THIS DONE IN RENDERER NOT HERE
 Sprite::Sprite(const std::string& path, SDL_Renderer* renderer, const Transform2D& transform) {
 	surface = nullptr;
 	texture = nullptr;

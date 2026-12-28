@@ -17,11 +17,11 @@ Game::Game() {
 }
 
 Game::~Game() {
-	delete window;
-	delete renderer;
-	delete input;
 	delete sceneManager;
 	delete ctx;
+	delete input;
+	delete renderer;
+	delete window;
 }
 
 void Game::run() {

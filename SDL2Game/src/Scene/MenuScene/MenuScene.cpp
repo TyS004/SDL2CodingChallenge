@@ -13,10 +13,8 @@ MenuScene::MenuScene(SceneContext* ctx) : Scene(ctx) {
 	float centerWidth = ctx->window->getWidth() / 2;
 	float thirdHeight = ctx->window->getHeight() / 3;
 
-	const float scale = 1.0f;
-
-	float selectionWidth = static_cast<int>(688 * scale);  // 516
-	float selectionHeight = static_cast<int>(150 * scale);  // 36
+	float selectionWidth = 688.0f; 
+	float selectionHeight = 150.0f; 
 
 	float selectionX = centerWidth - selectionWidth / 2;
 
@@ -43,19 +41,31 @@ void MenuScene::handleInput() {
 	if (ctx->input->isKeyPressed(SDLK_DOWN)) {
 		selection = (selection + 1) % 3;
 	}
-	if (ctx->input->isKeyPressed(SDLK_RETURN)) {
-		switch (selection) {
-			case 0:
-				ctx->sceneManager->changeScene<ParallaxScene>();
-				break;
-			case 1:
-				ctx->sceneManager->changeScene<AnimationScene>();
-				break;
-			case 2:
-				ctx->sceneManager->changeScene<CollisionScene>();
-			default:
-				break;
+
+	int mouseX, mouseY;
+	ctx->input->getMousePosition(mouseX, mouseY);
+
+	const int windowWidth = ctx->window->getWidth();
+	const int windowHeight = ctx->window->getHeight();
+
+	const int rowHeight = windowHeight / 3;
+
+	const int menuLeft =sprites[0]->getTransform()->pos.x;
+	const int menuRight = menuLeft + sprites[0]->getTransform()->scale.x;
+
+	if (mouseX >= menuLeft && mouseX < menuRight && mouseY >= 0 && mouseY < windowHeight) {
+		const int hoveredSelection = mouseY / rowHeight;
+		if (hoveredSelection >= 0 && hoveredSelection < 3) {
+			selection = hoveredSelection;
+			if (ctx->input->isMouseButtonPressed(SDL_BUTTON_LEFT)) {
+				activateSelection();
+				return;
+			}
 		}
+	}
+
+	if (ctx->input->isKeyPressed(SDLK_RETURN) || ctx->input->isKeyPressed(SDLK_KP_ENTER)) {
+		activateSelection();
 	}
 }
 
@@ -66,5 +76,24 @@ void MenuScene::update(float dt) {
 void MenuScene::render() {
 	for (Sprite* sprite : sprites) {
 		ctx->renderer->renderSprite(sprite);
+	}
+}
+
+void MenuScene::activateSelection() {
+	switch (selection) {
+	case 0:
+		ctx->sceneManager->changeScene<ParallaxScene>();
+		break;
+
+	case 1:
+		ctx->sceneManager->changeScene<AnimationScene>();
+		break;
+
+	case 2:
+		ctx->sceneManager->changeScene<CollisionScene>();
+		break;
+
+	default:
+		break;
 	}
 }

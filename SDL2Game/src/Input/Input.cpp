@@ -45,7 +45,33 @@ void Input::poll() {
         if (isKeyPressed(SDLK_f)) {
             fullscreenRequested = true;
         }
+
+        if (e.type == SDL_MOUSEMOTION) {
+            mouseX = e.motion.x;
+            mouseY = e.motion.y;
+        }
+
+        if (e.type == SDL_MOUSEBUTTONDOWN) {
+            mouseX = e.button.x;
+            mouseY = e.button.y;
+
+            if (e.button.clicks > 0) {
+                mouseButtonsPressed[e.button.button] = true;
+         
+            }
+        }
+
+        if (e.type == SDL_MOUSEBUTTONUP) {
+            mouseX = e.button.x;
+            mouseY = e.button.y;
+
+            if (e.button.clicks > 0) {
+                mouseButtonsPressed[e.button.button] = false;
+
+            }
+        }
     }
+    SDL_GetMouseState(&mouseX, &mouseY);
 }
 
 bool Input::isKeyDown(SDL_Keycode key) const {
@@ -75,4 +101,14 @@ bool Input::isFullScreenRequested() {
 
 void Input::requestQuit() {
     quitRequested = true;
+}
+
+bool Input::isMouseButtonPressed(Uint8 button) const {
+    auto it = mouseButtonsPressed.find(button);
+    return it != mouseButtonsPressed.end() && it->second;
+}
+
+void Input::getMousePosition(int& x, int& y) const {
+    x = mouseX;
+    y = mouseY;
 }

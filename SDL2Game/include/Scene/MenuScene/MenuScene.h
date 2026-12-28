@@ -12,6 +12,8 @@ public:
 	void update(float dt) override;
 	void render() override;
 	void handleInput() override;
+
+	void activateSelection(); 
 private:
 	Sprite* sprites[MENU_SPRITE_COUNT];
 
