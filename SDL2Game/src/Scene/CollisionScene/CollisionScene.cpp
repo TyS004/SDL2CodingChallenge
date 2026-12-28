@@ -27,7 +27,7 @@ CollisionScene::CollisionScene(SceneContext* ctx) : Scene(ctx) {
 	"................................",
 	"................................",
 	"................................"
-		};
+	};
 
 	Transform2D* t = player->getTransform();
 	t->pos.x = (ctx->window->getWidth() / 2);
@@ -35,20 +35,20 @@ CollisionScene::CollisionScene(SceneContext* ctx) : Scene(ctx) {
 	t->scale.x = TILE_SIZE;
 	t->scale.y = TILE_SIZE;
 
-	for (int i = 0; i < ROWS; i++) {
-		for (int j = 0; j < COLUMNS; j++) {
-			tilemap[i][j] = TileType::Empty;
-			std::cout << 1 << " ";
-		}
-		std::cout << std::endl;
-	}
-
 	for (int row = 0; row < ROWS; row++) {
 		for (int col = 0; col < COLUMNS; col++) {
-			tilemap[row][col] =
-				map[row][col] == '#'
-				? TileType::Walkable
-				: TileType::Empty;
+			tilemap[row][col] = map[row][col] == '#' ? TileType::Walkable : TileType::Empty;
+		}
+	}
+
+	for (int r = 0; r < ROWS; r++) {
+		for (int c = 0; c < COLUMNS; c++) {
+			if (tilemap[r][c] == TileType::Empty) continue;
+
+			if (r > 0 && tilemap[r - 1][c] == TileType::Walkable)           edges[r][c] |= UP;
+			if (r < ROWS - 1 && tilemap[r + 1][c] == TileType::Walkable)    edges[r][c] |= DOWN;
+			if (c > 0 && tilemap[r][c - 1] == TileType::Walkable)           edges[r][c] |= LEFT;
+			if (c < COLUMNS - 1 && tilemap[r][c + 1] == TileType::Walkable) edges[r][c] |= RIGHT;
 		}
 	}
 }
@@ -62,6 +62,7 @@ void CollisionScene::handleInput() {
 
 	if (ctx->input->isKeyPressed(SDLK_BACKSPACE)){
 		ctx->sceneManager->changeScene<MenuScene>();
+		return;
 	}
 
 	playerVelocity = { 0.0f, 0.0f };
@@ -84,14 +85,12 @@ void CollisionScene::update(float dt) {
 	Vector2D displacement = playerVelocity * playerSpeed * std::min(dt, 0.05f);
 	Transform2D* t = player->getTransform();
 
-	// Horizontal movement
+	//Check Individually on X and Y
 	t->pos.x += displacement.x;
 	if (isColliding()) {
 		resolveCollision({ displacement.x, 0.0f });
 		//std::cout << "COLLIDING" << std::endl;
 	}
-
-	// Vertical movement
 	t->pos.y += displacement.y;
 	if (isColliding()) {
 		resolveCollision({ 0.0f, displacement.y });
@@ -115,17 +114,24 @@ void CollisionScene::render() {
 bool CollisionScene::isColliding() {
 
 	Transform2D* t = player->getTransform();
-	int left = static_cast<int>(t->pos.x / TILE_SIZE);
-	int right = static_cast<int>((t->pos.x + t->scale.x - 1) / TILE_SIZE);
+	int left = t->pos.x / TILE_SIZE;
+	int right = (t->pos.x + t->scale.x - 1) / TILE_SIZE;
 
-	int top = static_cast<int>(t->pos.y / TILE_SIZE);
-	int bottom = static_cast<int>((t->pos.y + t->scale.y - 1) / TILE_SIZE);
+	int top = t->pos.y / TILE_SIZE;
+	int bottom = (t->pos.y + t->scale.y - 1) / TILE_SIZE;
 
+	//Out of Bounds
 	if (left < 0 || right >= COLUMNS ||
 		top < 0 || bottom >= ROWS) {
 		return true;
 	}
+	//Edge Check
+	if (right > left && (!(edges[top][left] & RIGHT) || !(edges[bottom][left] & RIGHT)))
+		return true;
+	if (bottom > top && (!(edges[top][left] & DOWN) || !(edges[top][right] & DOWN)))
+		return true;
 
+	//Check If perfectly in Empty Tile (Should Normally Never Happen)
 	if (tilemap[top][left] == TileType::Empty ||
 		tilemap[top][right] == TileType::Empty ||
 		tilemap[bottom][left] == TileType::Empty ||

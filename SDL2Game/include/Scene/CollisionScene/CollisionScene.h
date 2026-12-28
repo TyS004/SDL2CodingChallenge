@@ -5,6 +5,13 @@
 const int ROWS = 18;
 const int COLUMNS = 32;
 
+enum Edge : std::uint8_t {
+	UP    =  1 << 0,
+	DOWN  =  1 << 1,
+	LEFT  =  1 << 2,
+	RIGHT =  1 << 3 
+};
+
 const float TILE_SIZE = 60.0f;
 
 enum class TileType {
@@ -27,6 +34,8 @@ private:
 	Sprite* player;
 	Vector2D playerVelocity{ 0.0f, 0.0f };
 	float playerSpeed;
+
+	std::uint8_t edges[ROWS][COLUMNS] = {};
 	
 	TileType tilemap[ROWS][COLUMNS];
 };
