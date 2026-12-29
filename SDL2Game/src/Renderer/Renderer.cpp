@@ -50,8 +50,8 @@ void Renderer::renderSprite(Sprite* sprite) const {
 
 void Renderer::renderTile(Vector2D pos, int tileSize) const {
 	SDL_Rect tileRect = {
-		pos.x,     // x
-		pos.y,     // y
+		(int)pos.x,     // x
+		(int)pos.y,     // y
 		tileSize,   // width
 		tileSize   // height
 	};

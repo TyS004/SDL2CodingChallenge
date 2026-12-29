@@ -20,7 +20,7 @@ ParallaxScene::ParallaxScene(SceneContext* ctx) : Scene(ctx) {
 	Transform2D* fgTransform = sprites[ParallaxFG1]->getTransform();
 	fgTransform->scale.x = ctx->window->getWidth();
 	fgTransform->scale.y = ctx->window->getHeight() / 3;
-	fgTransform->pos.y = 2 * (ctx->window->getHeight() / 3);
+	fgTransform->pos.y = ctx->window->getHeight() - fgTransform->scale.y;
 
 	Transform2D* fg2Transform = sprites[ParallaxFG2]->getTransform();
 	*fg2Transform = *fgTransform;
@@ -45,10 +45,10 @@ ParallaxScene::~ParallaxScene() {
 void ParallaxScene::handleInput() {
 	Input* input = ctx->input;
 	if (input->isKeyDown(SDLK_RIGHT)) {
-		scrollVelocity = 1000;
+		scrollVelocity = -1000;
 	}
 	else if (input->isKeyDown(SDLK_LEFT)) {
-		scrollVelocity = -1000;
+		scrollVelocity = 1000;
 	}
 	else if (input->isKeyReleased(SDLK_RIGHT)) {
 		scrollVelocity = 0;

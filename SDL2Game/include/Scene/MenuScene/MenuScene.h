@@ -2,7 +2,8 @@
 
 #include "Scene/Scene.h"
 
-const int MENU_SPRITE_COUNT = 4;
+const int MENU_OPTION_COUNT = 4;
+const int MENU_SPRITE_COUNT = MENU_OPTION_COUNT + 1;
 
 class MenuScene : public Scene {
 public:

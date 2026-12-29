@@ -37,6 +37,11 @@ void Game::run() {
 		sceneManager->render();
 		sceneManager->processSceneChange();
 
+		const Uint64 frameTicks = SDL_GetPerformanceFrequency() / 60;
+		while (SDL_GetPerformanceCounter() - start < frameTicks) {
+			SDL_Delay(1);
+		}
+
 		Uint64 end = SDL_GetPerformanceCounter();
 		dt = (end - start) / static_cast<float>(SDL_GetPerformanceFrequency());
 		fps = 1.0f / dt;

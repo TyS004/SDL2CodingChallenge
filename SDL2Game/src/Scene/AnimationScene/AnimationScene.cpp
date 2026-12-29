@@ -52,7 +52,7 @@ void AnimationScene::update(float dt) {
 	currentGameFrame++;
 	currentGameFrame %= animationSpeed;
 	if (currentGameFrame == 0 && !animationPaused) {
-		currentAnimationFrame = ((currentAnimationFrame + 1) % (FRAME_COUNT - 1));
+		currentAnimationFrame = ((currentAnimationFrame + 1) % (FRAME_COUNT));
 	}
 }
 
