@@ -4,7 +4,7 @@ Sprite::Sprite() {
 	surface = nullptr;
 	texture = nullptr;
 
-	transform = new Transform2D{ {0, 0}, {100, 100} };
+	transform = new Transform2D(Vector2D(0.0f, 0.0f), Vector2D(100.0f, 100.0f), 0.0f);
 }
 
 Sprite::Sprite(const std::string& path, SDL_Renderer* renderer, const Transform2D& transform) {

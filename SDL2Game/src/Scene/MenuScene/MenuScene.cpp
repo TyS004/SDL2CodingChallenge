@@ -18,17 +18,19 @@ MenuScene::MenuScene(SceneContext* ctx) : Scene(ctx) {
 
 	float selectionX = centerWidth - selectionWidth / 2;
 
-	sprites[0] = new Sprite("assets/menu/parallax_selection.bmp", ctx->renderer->getRenderer(),
-		{ {selectionX, 0}, {selectionWidth, selectionHeight} });
-	sprites[1] = new Sprite("assets/menu/animation_selection.bmp", ctx->renderer->getRenderer(),
-		{ {selectionX, fourthHeight}, {selectionWidth, selectionHeight} });
-	sprites[2] = new Sprite("assets/menu/collision_selection.bmp", ctx->renderer->getRenderer(),
-		{ {selectionX, fourthHeight * 2}, {selectionWidth, selectionHeight} });
-	sprites[3] = new Sprite("assets/menu/quit_selection.bmp", ctx->renderer->getRenderer(),
-		{ {selectionX, fourthHeight * 3}, {selectionWidth, selectionHeight} });
+	SDL_Renderer* r = ctx->renderer->getRenderer();
+	Vector2D size(selectionWidth, selectionHeight);
 
-	sprites[4] = new Sprite("assets/menu/arrow_selection.bmp", ctx->renderer->getRenderer(),
-		{ {selectionX - selectionWidth / 2, 0}, {selectionWidth, selectionHeight} });
+	sprites[0] = new Sprite("assets/menu/parallax_selection.bmp", r,
+		Transform2D(Vector2D(selectionX, 0.0f), size, 0.0f));
+	sprites[1] = new Sprite("assets/menu/animation_selection.bmp", r,
+		Transform2D(Vector2D(selectionX, fourthHeight), size, 0.0f));
+	sprites[2] = new Sprite("assets/menu/collision_selection.bmp", r,
+		Transform2D(Vector2D(selectionX, fourthHeight * 2), size, 0.0f));
+	sprites[3] = new Sprite("assets/menu/quit_selection.bmp", r,
+		Transform2D(Vector2D(selectionX, fourthHeight * 3), size, 0.0f));
+	sprites[4] = new Sprite("assets/menu/arrow_selection.bmp", r,
+		Transform2D(Vector2D(selectionX - selectionWidth / 2, 0.0f), size, 0.0f));
 }
 
 MenuScene::~MenuScene() {
