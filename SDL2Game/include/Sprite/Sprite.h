@@ -2,6 +2,7 @@
 
 #include <SDL.h>
 #include <string>
+#include <cmath>
 
 class Vector2D {
 	public:
@@ -29,7 +30,7 @@ class Vector2D {
 		}
 	
 		void normalize() {
-			float length = std::sqrt(x * x + y * y);
+			float length = sqrt(x * x + y * y);
 	
 			if (length == 0.0f) {
 				return;
